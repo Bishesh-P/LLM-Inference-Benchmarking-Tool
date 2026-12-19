@@ -15,9 +15,9 @@ class RunResult(BaseModel):
     output: str
 
 class Extraction(BaseModel):
-    title:str
-    sentiment:Literal["positive","negative","neutral"]
-    key_points:list[str]
+    title: str
+    sentiment: Literal["positive", "neutral", "negative"]
+    key_points: list[KeyPoint]
     confidence: float = Field(ge=0, le=1)
 
 class KeyPoint(BaseModel):

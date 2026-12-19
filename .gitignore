@@ -1,11 +1,28 @@
 # Python bytecode and caches
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
 
 # Virtual environments
 .venv/
 venv/
 env/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Test and coverage output
+.coverage
+.coverage.*
+htmlcov/
+
+# Generated logs
+*.log
 
 # Generated benchmark results
 /results/
