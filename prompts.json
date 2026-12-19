@@ -1,0 +1,22 @@
+[
+  {"id": "p01", "text": "The new laptop is fast and the screen is gorgeous, but the battery barely lasts four hours."},
+  {"id": "p02", "text": "Service was slow and the food arrived cold. I won't be coming back."},
+  {"id": "p03", "text": "The meeting is moved to Thursday at 3pm in the main conference room."},
+  {"id": "p04", "text": "I ordered a \"premium\" blender and it arrived with a cracked lid. Support said, \"that's normal wear.\" It is not normal!"},
+  {"id": "p05", "text": "Great hotel. Clean rooms, friendly staff, and breakfast was included. Would stay again."},
+  {"id": "p06", "text": "The update changes the login flow: users must now verify by email, and old sessions will expire after 24 hours."},
+  {"id": "p07", "text": "Honestly? Mixed feelings. The plot dragged in the middle, but the ending (wow) made up for it."},
+  {"id": "p08", "text": "Our Q3 revenue was $4.2M, up 12% from Q2, though churn rose from 3.1% to 4.0%."},
+  {"id": "p09", "text": "Terrible. Absolutely terrible. Waited 2 hours, got the wrong order, and the manager shrugged."},
+  {"id": "p10", "text": "The course covers Python basics, data structures, and an intro to machine learning over eight weeks."},
+  {"id": "p11", "text": "C:\\Users\\admin\\Documents\\report.docx was deleted by mistake; please restore it from the backup \"nightly_01\"."},
+  {"id": "p12", "text": "Love the camera, hate the price. At $1,199 it's hard to justify, but photos look stunning, especially at night."},
+  {"id": "p13", "text": "Package delivered on time. Nothing special to report."},
+  {"id": "p14", "text": "The new policy lets employees work remotely two days a week, starting March 1, pending manager approval. Some staff welcomed it; others said it doesn't go far enough, and a few worried about team cohesion."},
+  {"id": "p15", "text": "Je ne suis pas content: the app crashes every time I open the settings page. Très frustrant."},
+  {"id": "p16", "text": "Review: 5/5 stars!!! Best purchase ever!!! Buy now!!! (I got this item for free.)"},
+  {"id": "p17", "text": "The restaurant's menu has 14 items, including vegetarian options, and the owner says everything is sourced locally."},
+  {"id": "p18", "text": "Line 1: setup was easy.\nLine 2: performance is poor.\nLine 3: support never replied."},
+  {"id": "p19", "text": "It works. Does what it says. Not exciting, not bad."},
+  {"id": "p20", "text": "After three failed repairs and two refund denials, I'm filing a complaint. The product is dangerous: it overheats and smells like burning plastic."}
+]

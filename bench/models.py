@@ -1,4 +1,5 @@
-from pydantic import BaseModel
+from pydantic import BaseModel,Field
+from typing import Literal
 
 
 class RunResult(BaseModel):
@@ -8,8 +9,18 @@ class RunResult(BaseModel):
     prompt_eval_s: float
     eval_s: float
     total_s: float
+    latency_s: float 
     output_tokens: int
     tokens_per_sec: float
     output: str
-    
+
+class Extraction(BaseModel):
+    title:str
+    sentiment:Literal["positive","negative","neutral"]
+    key_points:list[str]
+    confidence: float = Field(ge=0, le=1)
+
+class KeyPoint(BaseModel):
+    text: str
+    importance: int = Field(ge=1, le=5)
     
