@@ -1,30 +1,38 @@
+import json
 from bench.models import Extraction
 from bench.runner import run_once, validate_output
 
-MODEL = "llama3.2:3b-instruct-q4_K_M"
-TEXTS = [
-    "The new laptop is fast and the screen is gorgeous, but the battery barely lasts four hours.",
-    "Service was slow and the food arrived cold. I won't be coming back.",
-    "The meeting is moved to Thursday at 3pm in the main conference room.",
+MODELS = [
+    "llama3.2:3b-instruct-q4_K_M",
+    "llama3.2:3b-instruct-q8_0",
 ]
+
+with open("prompts.json") as f:
+    PROMPTS = json.load(f)
 
 def make_prompt(text):
     return (
-        "Extract info from the text below. Reply with JSON only, using keys "
+        "Extract info from the text below. Reply with JSON only, using keys: "
         "title (string), sentiment (positive, neutral or negative), "
-        f"key_points (list of strings).\n\nText: {text}"
+        "key_points (list of objects with text (string) and importance (integer 1-5)), "
+        "confidence (number between 0 and 1).\n\n"
+        f"Text: {text}"
     )
 
-run_once(MODEL, "warmup", "hi")  # load model
-
-for constrained in (True, False):
-    valid = 0
-    for i, t in enumerate(TEXTS):
-        r = run_once(MODEL, f"t{i}", make_prompt(t),
-                     schema=Extraction if constrained else None, num_predict=300)
-        ok, err = validate_output(r.output, Extraction)
-        valid += ok
-        print(f"constrained={constrained} t{i}: valid={ok} | {r.latency_s:.1f}s")
-        if err:
-            print("   ", err.splitlines()[0])
-    print(f"-> validity {valid}/{len(TEXTS)}\n")
+for model in MODELS:
+    run_once(model, "warmup", "hi")  # load model
+    for constrained in (True, False):
+        valid, lat, errors = 0, [], []
+        for p in PROMPTS:
+            r = run_once(model, p["id"], make_prompt(p["text"]),
+                         schema=Extraction if constrained else None, num_predict=300)
+            ok, err = validate_output(r.output, Extraction)
+            valid += ok
+            lat.append(r.latency_s)
+            if err:
+                errors.append((p["id"], err.splitlines()[0]))
+        mode = "constrained" if constrained else "unconstrained"
+        print(f"{model} | {mode}: {valid}/{len(PROMPTS)} valid | "
+              f"mean latency {sum(lat)/len(lat):.1f}s")
+        for pid, e in errors:
+            print(f"    {pid}: {e}")
