@@ -23,4 +23,8 @@ class Extraction(BaseModel):
 class KeyPoint(BaseModel):
     text: str
     importance: int = Field(ge=1, le=5)
+
+class Judgement(BaseModel):
+    score: int = Field(ge=1, le=5)
+    reason: str
     
